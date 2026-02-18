@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technician Efficiency Reporting — One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hcp-dark: #0A2443;
+    --hcp-cyber: #0055FF;
+    --hcp-classic: #2196F3;
+    --hcp-light-blue: #ABD5FF;
+    --hcp-yellow: #FFB706;
+    --hcp-grey: #ECEFF1;
+    --hcp-mid-grey: #999999;
+    --hcp-dark-grey: #666666;
+    --hcp-shade-1: #083072;
+    --hcp-shade-2: #053DA1;
+    --hcp-shade-3: #0349D0;
+    --hcp-shade-4: #3580FF;
+    --hcp-shade-5: #6AABFF;
+    --hcp-shade-6: #AAD5FF;
+    --white: #FFFFFF;
+    --body-font: 'Open Sans', sans-serif;
+    --display-font: 'DM Serif Display', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--body-font);
+    color: var(--hcp-dark);
+    background: var(--hcp-grey);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--hcp-dark);
+    border-bottom: 3px solid var(--hcp-yellow);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  nav .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  nav .brand .logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--hcp-cyber);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 14px;
+  }
+
+  nav .brand span {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  nav .nav-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  nav .nav-links a {
+    color: var(--hcp-light-blue);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav .nav-links a:hover {
+    color: var(--hcp-yellow);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--hcp-dark) 0%, #0E7AC4 100%);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 183, 6, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hcp-cyber), var(--hcp-yellow));
+  }
+
+  .hero .container {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 183, 6, 0.15);
+    border: 1px solid rgba(255, 183, 6, 0.35);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 28px;
+  }
+
+  .hero .badge .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--hcp-yellow);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero .badge span {
+    color: var(--hcp-yellow);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: var(--display-font);
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    max-width: 680px;
+  }
+
+  .hero .subtitle {
+    color: var(--hcp-light-blue);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+
+  .hero .meta-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero .meta-item .label {
+    color: var(--hcp-shade-5);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .hero .meta-item .value {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .page-body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  section {
+    background: var(--white);
+    border-radius: 12px;
+    margin: 32px 0;
+    padding: 48px;
+    box-shadow: 0 1px 3px rgba(10, 36, 67, 0.06);
+    border: 1px solid rgba(10, 36, 67, 0.06);
+  }
+
+  section:first-child {
+    margin-top: -32px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--hcp-cyber);
+    background: rgba(0, 85, 255, 0.06);
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: var(--display-font);
+    font-size: 30px;
+    color: var(--hcp-dark);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--hcp-dark);
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--hcp-dark-grey);
+    margin-bottom: 16px;
+  }
+
+  strong { color: var(--hcp-dark); }
+
+  /* ── PROBLEM VISUAL ── */
+  .problem-visual {
+    background: var(--hcp-grey);
+    border-radius: 10px;
+    padding: 32px;
+    margin: 28px 0;
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .problem-visual .scenario {
+    flex: 1;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .problem-visual .scenario.broken {
+    border-color: #E53935;
+  }
+
+  .problem-visual .scenario.broken::after {
+    content: 'TODAY';
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: #E53935;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+
+  .problem-visual .scenario.fixed {
+    border-color: var(--hcp-cyber);
+  }
+
+  .problem-visual .scenario.fixed::after {
+    content: 'WITH SPLITS';
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: var(--hcp-cyber);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+
+  .problem-visual .scenario .job-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--hcp-mid-grey);
+    margin-bottom: 4px;
+  }
+
+  .problem-visual .scenario .job-amount {
+    font-family: var(--display-font);
+    font-size: 28px;
+    color: var(--hcp-dark);
+    margin-bottom: 20px;
+  }
+
+  .problem-visual .tech-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .problem-visual .tech {
+    background: var(--hcp-grey);
+    border-radius: 8px;
+    padding: 12px 16px;
+    min-width: 120px;
+  }
+
+  .problem-visual .tech .name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--hcp-dark);
+    margin-bottom: 2px;
+  }
+
+  .problem-visual .tech .credit {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .problem-visual .tech .credit.red { color: #E53935; }
+  .problem-visual .tech .credit.blue { color: var(--hcp-cyber); }
+
+  .problem-visual .scenario .total-row {
+    border-top: 2px dashed var(--hcp-grey);
+    padding-top: 12px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--hcp-dark-grey);
+  }
+
+  .problem-visual .scenario .total-row strong {
+    font-size: 14px;
+  }
+
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+  }
+
+  .vs-divider span {
+    background: var(--hcp-dark);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── NUMBERED LIST ── */
+  .impact-list {
+    list-style: none;
+    counter-reset: impact;
+    margin: 16px 0;
+  }
+
+  .impact-list li {
+    counter-increment: impact;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    margin-bottom: 12px;
+    color: var(--hcp-dark-grey);
+    font-size: 14px;
+  }
+
+  .impact-list li::before {
+    content: counter(impact);
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background: rgba(0, 85, 255, 0.08);
+    color: var(--hcp-cyber);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  /* ── BULLET LIST ── */
+  .bullet-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .bullet-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    color: var(--hcp-dark-grey);
+    font-size: 14px;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background: var(--hcp-cyber);
+    border-radius: 50%;
+  }
+
+  .bullet-list li strong {
+    color: var(--hcp-dark);
+  }
+
+  /* ── QUOTE BLOCKS ── */
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .quote-card {
+    background: var(--hcp-grey);
+    border-left: 3px solid var(--hcp-yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--hcp-dark-grey);
+    font-style: italic;
+    position: relative;
+  }
+
+  .quote-card::before {
+    content: '\201C';
+    font-family: var(--display-font);
+    font-size: 48px;
+    color: var(--hcp-yellow);
+    opacity: 0.4;
+    position: absolute;
+    top: 4px;
+    left: 12px;
+    line-height: 1;
+  }
+
+  .quote-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--hcp-dark) 0%, var(--hcp-shade-1) 100%);
+    color: var(--hcp-light-blue);
+    border-left-color: var(--hcp-yellow);
+    font-size: 15px;
+    padding: 28px 32px;
+  }
+
+  .quote-card.featured::before {
+    color: var(--hcp-yellow);
+    opacity: 0.3;
+  }
+
+  /* ── SIGNAL TABLE ── */
+  .signal-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 13.5px;
+  }
+
+  .signal-table thead th {
+    background: var(--hcp-dark);
+    color: var(--white);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .signal-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .signal-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+  .signal-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hcp-grey);
+    color: var(--hcp-dark-grey);
+    vertical-align: top;
+  }
+
+  .signal-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .signal-table tbody tr:nth-child(even) {
+    background: rgba(236, 239, 241, 0.4);
+  }
+
+  .signal-table .highlight {
+    color: var(--hcp-dark);
+    font-weight: 700;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg, var(--hcp-dark) 0%, var(--hcp-shade-1) 100%);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--hcp-yellow);
+  }
+
+  .stat-card .number {
+    font-family: var(--display-font);
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .desc {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--hcp-shade-5);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
+  }
+
+  /* ── COMPETITOR TABLE ── */
+  .comp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+
+  .comp-table thead th {
+    background: var(--hcp-dark);
+    color: var(--white);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .comp-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .comp-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+  .comp-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hcp-grey);
+    color: var(--hcp-dark-grey);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .comp-table tbody tr:nth-child(even) {
+    background: rgba(236, 239, 241, 0.4);
+  }
+
+  .comp-table .comp-name {
+    font-weight: 700;
+    color: var(--hcp-dark);
+    white-space: nowrap;
+  }
+
+  .comp-table .has { color: #2E7D32; font-weight: 600; }
+  .comp-table .no { color: var(--hcp-mid-grey); }
+
+  /* ── WORKAROUND CARDS ── */
+  .workaround-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .workaround-card {
+    background: var(--hcp-grey);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .workaround-card .wk-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--hcp-dark);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: 8px;
+  }
+
+  .workaround-card .wk-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--hcp-dark);
+    margin-bottom: 6px;
+  }
+
+  .workaround-card .wk-desc {
+    font-size: 13px;
+    color: var(--hcp-dark-grey);
+    line-height: 1.55;
+  }
+
+  /* ── METRICS TABLE ── */
+  .metrics-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 13.5px;
+  }
+
+  .metrics-table thead th {
+    background: linear-gradient(135deg, var(--hcp-cyber) 0%, var(--hcp-shade-3) 100%);
+    color: var(--white);
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .metrics-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .metrics-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+  .metrics-table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hcp-grey);
+    vertical-align: top;
+  }
+
+  .metrics-table tbody tr:nth-child(even) {
+    background: rgba(0, 85, 255, 0.02);
+  }
+
+  .metrics-table .metric-name {
+    font-weight: 700;
+    color: var(--hcp-dark);
+    white-space: nowrap;
+  }
+
+  .metrics-table .metric-def {
+    color: var(--hcp-dark-grey);
+    line-height: 1.55;
+  }
+
+  /* ── VALUE COLUMNS ── */
+  .value-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+
+  .value-col h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .value-col h3 .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .value-col.customer h3 .icon {
+    background: rgba(255, 183, 6, 0.15);
+  }
+
+  .value-col.business h3 .icon {
+    background: rgba(0, 85, 255, 0.08);
+  }
+
+  /* ── SUCCESS METRICS ── */
+  .success-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+
+  .success-table thead th {
+    background: var(--hcp-dark);
+    color: var(--white);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .success-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .success-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+  .success-table tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--hcp-grey);
+    color: var(--hcp-dark-grey);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .success-table tbody tr:nth-child(even) {
+    background: rgba(236, 239, 241, 0.4);
+  }
+
+  /* ── DEPENDENCIES ── */
+  .dep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .dep-card {
+    border: 1px solid var(--hcp-grey);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+  }
+
+  .dep-card .dep-impact {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .dep-card .dep-impact.yes {
+    background: rgba(255, 183, 6, 0.15);
+    color: #D4960A;
+  }
+
+  .dep-card .dep-impact.tbd {
+    background: var(--hcp-grey);
+    color: var(--hcp-mid-grey);
+  }
+
+  .dep-card .dep-impact.low {
+    background: rgba(46, 125, 50, 0.1);
+    color: #2E7D32;
+  }
+
+  .dep-card .dep-impact.no {
+    background: var(--hcp-grey);
+    color: var(--hcp-mid-grey);
+  }
+
+  .dep-card .dep-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--hcp-dark);
+    margin-bottom: 6px;
+    padding-right: 48px;
+  }
+
+  .dep-card .dep-desc {
+    font-size: 12px;
+    color: var(--hcp-dark-grey);
+    line-height: 1.5;
+  }
+
+  /* ── RESEARCH LIST ── */
+  .research-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .research-list li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 14px;
+    color: var(--hcp-dark-grey);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .research-list li::before {
+    content: '?';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 183, 6, 0.15);
+    color: var(--hcp-yellow);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .research-list li strong {
+    color: var(--hcp-dark);
+  }
+
+  /* ── LINKS GRID ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--hcp-grey);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .link-card:hover {
+    border-color: var(--hcp-cyber);
+    background: rgba(0, 85, 255, 0.03);
+  }
+
+  .link-card .link-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--white);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-card .link-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--hcp-cyber);
+  }
+
+  .link-card .link-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hcp-dark);
+    line-height: 1.35;
+  }
+
+  /* ── PERSONA TAGS ── */
+  .persona-strip {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+
+  .persona-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--hcp-grey);
+  }
+
+  .persona-tag .persona-badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .persona-tag.primary .persona-badge {
+    background: rgba(0, 85, 255, 0.08);
+    color: var(--hcp-cyber);
+  }
+
+  .persona-tag.secondary .persona-badge {
+    background: var(--hcp-grey);
+    color: var(--hcp-mid-grey);
+  }
+
+  .persona-tag.future .persona-badge {
+    background: rgba(255, 183, 6, 0.12);
+    color: #D4960A;
+  }
+
+  .persona-tag .persona-label {
+    font-size: 13px;
+    color: var(--hcp-dark);
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 40px 48px;
+    color: var(--hcp-mid-grey);
+    font-size: 12px;
+  }
+
+  footer a {
+    color: var(--hcp-cyber);
+    text-decoration: none;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, var(--hcp-dark) 0%, var(--hcp-shade-1) 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 24px 0;
+    color: var(--hcp-light-blue);
+    font-size: 15px;
+    line-height: 1.65;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .callout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--hcp-yellow);
+  }
+
+  .callout strong {
+    color: var(--white);
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: var(--hcp-grey);
+    margin: 32px 0;
+    border: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    section { padding: 32px 24px; }
+    .problem-visual { flex-direction: column; }
+    .vs-divider { width: auto; padding: 8px 0; }
+    .quotes-grid { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr; }
+    .value-cols { grid-template-columns: 1fr; }
+    .workaround-grid { grid-template-columns: 1fr; }
+    .dep-grid { grid-template-columns: 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+
+  @media print {
+    nav { position: static; }
+    .hero { padding: 40px; }
+    section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .stat-card { background: var(--hcp-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo-mark">H</div>
+    <span>Housecall Pro &middot; Product</span>
+  </div>
+  <div class="nav-links">
+    <a href="#jtbd">JTBD</a>
+    <a href="#problem">Problem</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#impact">Impact</a>
+    <a href="#next">Next Steps</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="badge">
+      <div class="dot"></div>
+      <span>Mechanical Package &middot; May 2026</span>
+    </div>
+    <h1>Technician Efficiency Reporting</h1>
+    <p class="subtitle">Mechanical Pros need a clear answer to <strong style="color: var(--white);">"how are my techs performing?"</strong> Today, they can't get one&mdash;at least not one they trust. This one-pager establishes the problem, the evidence, and the opportunity.</p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="label">Author</span>
+        <span class="value">Gillian Hawthorne</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Squad</span>
+        <span class="value">Reporting</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Status</span>
+        <span class="value">Draft</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Date</span>
+        <span class="value">February 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- CUSTOMER OUTCOME -->
+  <section>
+    <span class="section-label">Customer Outcome</span>
+    <h2>Pros can't trust their own data</h2>
+    <p>When multiple technicians are assigned to a job, HCP gives each tech 100% credit for the job's revenue, job count, and every other metric. A $10,000 install with two techs shows up as $10,000 for <em>each</em>&mdash;$20,000 in the reports, $10,000 in the bank.</p>
+    <p>This isn't a cosmetic issue. It breaks revenue tracking, inflates KPIs, makes bonus structures impossible to run, and drives Pros to build manual spreadsheets just to know who's actually performing.</p>
+
+    <!-- VISUAL: The Double-Count Problem -->
+    <div class="problem-visual">
+      <div class="scenario broken">
+        <div class="job-label">$10,000 Install Job</div>
+        <div class="job-amount">$10,000</div>
+        <div class="tech-row">
+          <div class="tech">
+            <div class="name">Jose</div>
+            <div class="credit red">$10,000</div>
+          </div>
+          <div class="tech">
+            <div class="name">Carlos</div>
+            <div class="credit red">$10,000</div>
+          </div>
+        </div>
+        <div class="total-row">Reports show <strong style="color: #E53935;">$20,000</strong> total</div>
+      </div>
+      <div class="vs-divider"><span>vs</span></div>
+      <div class="scenario fixed">
+        <div class="job-label">$10,000 Install Job</div>
+        <div class="job-amount">$10,000</div>
+        <div class="tech-row">
+          <div class="tech">
+            <div class="name">Jose</div>
+            <div class="credit blue">$5,000</div>
+          </div>
+          <div class="tech">
+            <div class="name">Carlos</div>
+            <div class="credit blue">$5,000</div>
+          </div>
+        </div>
+        <div class="total-row">Reports show <strong style="color: var(--hcp-cyber);">$10,000</strong> total</div>
+      </div>
+    </div>
+
+    <p>Beyond the data integrity problem, Pros want a unified technician scorecard&mdash;revenue, conversion, efficiency, and ratings per tech in one view. Today, that data is scattered across the Tech Leaderboard, the Tech Performance dashboard, and various Jobs reports. No single view answers the question.</p>
+
+    <div class="callout">
+      <strong>The outcome we're driving:</strong> Pros can accurately measure, compare, and coach their technicians using trustworthy, per-tech performance data&mdash;without spending days reconciling spreadsheets.
+    </div>
+  </section>
+
+  <!-- JOBS TO BE DONE -->
+  <section id="jtbd">
+    <span class="section-label">Jobs to Be Done</span>
+    <h2>What Pros are trying to accomplish</h2>
+    <p>At the highest level, Pros need to <strong>evaluate, coach, motivate, and compensate their technicians</strong> based on performance data they can trust. That breaks down into four specific jobs:</p>
+    <ol class="impact-list">
+      <li><strong>Assign one or more technicians to a job</strong> and have the system handle attribution correctly by default</li>
+      <li><strong>Split job metrics across technicians</strong> when multiple techs work a job&mdash;with sensible defaults and the ability to override (e.g., 70/30 for lead tech vs. helper, 50/50 for same-level techs)</li>
+      <li><strong>Report on KPIs per technician</strong> and use those numbers for evaluating performance, paying out spiffs/bonuses, and coaching conversations</li>
+      <li><strong>Share reports and KPIs with technicians</strong>&mdash;either automatically on a weekly/monthly cadence or in real-time from a mobile device during field coaching</li>
+    </ol>
+
+    <h3>The metrics Pros want to track</h3>
+    <p>Across Pro feedback, the requested metrics cluster into three categories:</p>
+    <table class="signal-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Examples of Metrics</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">Revenue &amp; Sales</td>
+          <td>Total revenue per tech, revenue per job, average ticket size, commissionable revenue, sales conversion rate, estimates sold vs. not sold, closing rate, number of options offered, service plans sold, job types completed</td>
+        </tr>
+        <tr>
+          <td class="highlight">Efficiency &amp; Productivity</td>
+          <td>Jobs completed, hours worked vs. billable hours, job duration, sold hours vs. actual hours, job costing, clock-in/out times, time on job, travel time, weekly/monthly hours</td>
+        </tr>
+        <tr>
+          <td class="highlight">Customer Impact</td>
+          <td>Number of reviews per tech, customer satisfaction, callback rate, NPS</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size: 13px; color: var(--hcp-mid-grey);">Our initial Technician Scorecard focuses on the seven highest-signal metrics across these categories. The full breadth above represents the broader opportunity.</p>
+  </section>
+
+  <!-- BUSINESS OUTCOME -->
+  <section>
+    <span class="section-label">Business Outcome</span>
+    <h2>Critical path for the Mechanical Package</h2>
+    <p>This work is a critical part of the <strong>Mechanical Package launching May '26</strong>, which enables us to take price on our largest segment.</p>
+    <ul class="bullet-list">
+      <li><strong>Supports the packaging price increase.</strong> Accurate technician reporting is one of the most visible proof points for Pros evaluating whether the upgrade is worth it. ServiceTitan has had this for years&mdash;we need to close the gap.</li>
+      <li><strong>Reduces churn risk during migration.</strong> Inaccurate data is already a frustration. Moving Pros to new pricing without fixing the reporting they complain about most is a retention risk.</li>
+      <li><strong>Competitive parity and beyond.</strong> ServiceTitan has dedicated technician scorecards with splits, scorecards per BU, and mobile access. Jobber and Service Fusion don't&mdash;which means if we get this right, we exceed mid-market competitors and close the gap with the enterprise player.</li>
+      <li><strong>Reduces support volume.</strong> "My numbers don't match" is a recurring support theme. Transparent, accurate tech-level reporting directly deflects those tickets.</li>
+      <li><strong>Unlocks future value.</strong> Accurate per-tech data is the foundation for compensation solutions, AI-powered insights ("which tech has the best close rate on HVAC installs?"), and advanced coaching tools.</li>
+    </ul>
+  </section>
+
+  <!-- DEFINE THE PROBLEM -->
+  <section id="problem">
+    <span class="section-label">Define the Problem</span>
+    <h2>Two problems, one broken outcome</h2>
+    <p>We have two problems compounding into one outcome: <strong>Pros can't trust or use technician performance data in HCP.</strong></p>
+
+    <h3>Problem 1: Multi-Tech Job Attribution is Broken</h3>
+    <p>When more than one technician is dispatched to a job, each technician gets full credit for that job's metrics. Revenue, job count, average ticket&mdash;all double-counted.</p>
+    <ol class="impact-list">
+      <li>Reports show inflated totals that don't match reality</li>
+      <li>Per-tech KPIs (avg ticket, revenue, job count) are inaccurate</li>
+      <li>Performance-based bonus structures can't be calculated from HCP data</li>
+      <li>Pros stop trusting the reports entirely</li>
+    </ol>
+    <p>The only workaround today is manual spreadsheets. Pros export data, de-duplicate it themselves, and build their own tracking. One Pro reported spending <strong>3 to 4 days per month</strong> reconciling reports to get accurate per-tech numbers.</p>
+
+    <h3>Problem 2: No Unified Technician Scorecard</h3>
+    <p>Even if the data were accurate, there's no single view that answers "how is this tech performing?" Reporting currently offers:</p>
+    <ul class="bullet-list">
+      <li><strong>Tech Leaderboard</strong>&mdash;sortable by revenue, job count, avg job size, rating, time on job</li>
+      <li><strong>Tech Performance dashboard</strong>&mdash;jobs completed, time tracking, on-job sales, commissions</li>
+    </ul>
+    <p>These are scattered, limited, and don't include the metrics Pros ask about most: <strong>conversion rate, sold hour efficiency, and a unified per-tech view</strong> that supports coaching, accountability, and compensation decisions.</p>
+
+    <h3>Who's affected?</h3>
+    <div class="persona-strip">
+      <div class="persona-tag primary">
+        <span class="persona-badge">Primary</span>
+        <span class="persona-label">Business owners &amp; office managers</span>
+      </div>
+      <div class="persona-tag secondary">
+        <span class="persona-badge">Secondary</span>
+        <span class="persona-label">Service managers</span>
+      </div>
+      <div class="persona-tag future">
+        <span class="persona-badge">Future</span>
+        <span class="persona-label">Field technicians</span>
+      </div>
+    </div>
+    <p>This is fundamentally an <strong>owner/admin problem</strong>, not a technician problem. The persona asking is the person writing the bonus checks and deciding who needs coaching.</p>
+
+    <h3>Compounding issue: Terminology inconsistency</h3>
+    <div class="callout">
+      <strong>Across the platform, we use "Employee," "Technician," and "Team Member" inconsistently.</strong> This causes confusion in Reporting where there's a meaningful difference between the "assigned employee" (often but not always a technician) and a "commissioned employee" (who may receive commissions for selling the work but not doing it). The new Commissions feature is moving toward "Team Member," but the rest of the product hasn't aligned. This muddies the water for Pros trying to understand their tech performance data.
+    </div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section id="evidence">
+    <span class="section-label">Problem Validation</span>
+    <h2>How we know this is real</h2>
+
+    <h3>Demand signal is overwhelming</h3>
+
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="number">1,790</div>
+        <div class="desc">Reforge snippets on<br>technician reporting</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">90%</div>
+        <div class="desc">of onboarding sessions<br>surface time tracking</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">Top 10</div>
+        <div class="desc">product gap for<br>midsize Pros</div>
+      </div>
+    </div>
+
+    <table class="signal-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Signal</th>
+          <th>When</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">Reforge</td>
+          <td><strong>1,790 snippets</strong> returned for technician reporting queries. 88 high-relevance. 37 with strong frustration language. 69 reference manual spreadsheet workarounds.</td>
+          <td>Ongoing</td>
+        </tr>
+        <tr>
+          <td class="highlight">CS Onboarding</td>
+          <td>Time tracking detail comes up <strong>90% of the time</strong> when onboarding Pros</td>
+          <td>2021</td>
+        </tr>
+        <tr>
+          <td class="highlight">Product Gap Analysis</td>
+          <td>Time tracking and technician reporting in <strong>top 10 product gaps</strong> for midsize Pros</td>
+          <td>2021</td>
+        </tr>
+        <tr>
+          <td class="highlight">Support Tickets</td>
+          <td>"My numbers don't match" is a <strong>recurring theme</strong>&mdash;Pros calling about revenue calculation</td>
+          <td>2026</td>
+        </tr>
+        <tr>
+          <td class="highlight">Competitive Win/Loss</td>
+          <td>ServiceTitan, Breezy, FieldPulse dashboards cited as competitive pressure in deal losses</td>
+          <td>2026</td>
+        </tr>
+        <tr>
+          <td class="highlight">Onboarding Feedback</td>
+          <td>CVR by tech, leaderboards, and per-tech reporting are top asks</td>
+          <td>2021</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>The Pros' own words</h3>
+
+    <div class="quotes-grid">
+      <div class="quote-card featured">
+        HCP reports an entire job's income for each technician who works on it, so if Jose and Carlos both participate on a $10,000 job the reports will show they each collected $10,000. This double-dipping completely throws off how we've been tracking technician performance&hellip; making it impossible to implement our current bonus structure.
+      </div>
+      <div class="quote-card">
+        I easily spend 3 to 4 days a month dissecting reports to get accurate numbers for average day, average ticket, etc. per tech.
+      </div>
+      <div class="quote-card">
+        Reporting falls apart if you have multiple people assigned to a job. We created a spreadsheet to input all KPI data. It's manual work.
+      </div>
+      <div class="quote-card">
+        Your competitor software is already doing it. I'd suggest moving it to the top of the list, because honestly, right now it's a huge inaccuracy in the reports.
+      </div>
+      <div class="quote-card">
+        I'm going thru onboarding and noticed something odd with Tech Revenue. When you put two techs on the same job, the system gives each tech 100% of the revenue, which doubles the total revenue and inflates their average job size. What am I missing here?
+      </div>
+    </div>
+
+    <h3>The workarounds are painful</h3>
+    <div class="workaround-grid">
+      <div class="workaround-card">
+        <div class="wk-num">1</div>
+        <div class="wk-title">Manual spreadsheets</div>
+        <div class="wk-desc">Pros export data and build their own tech performance tracking. Error-prone, time-consuming (up to 3&ndash;4 days/month).</div>
+      </div>
+      <div class="workaround-card">
+        <div class="wk-num">2</div>
+        <div class="wk-title">Ignoring reports entirely</div>
+        <div class="wk-desc">Some Pros stop using HCP reporting and rely on gut instinct or external tools.</div>
+      </div>
+      <div class="workaround-card">
+        <div class="wk-num">3</div>
+        <div class="wk-title">Single-tech assignment</div>
+        <div class="wk-desc">Some Pros avoid assigning multiple techs to keep reports clean, at the cost of operational flexibility.</div>
+      </div>
+      <div class="workaround-card">
+        <div class="wk-num">4</div>
+        <div class="wk-title">Commission-only splits</div>
+        <div class="wk-desc">The new Commissions split feature lets Pros split commission, but it only affects commission amounts&mdash;not revenue, job count, or any other metric.</div>
+      </div>
+    </div>
+
+    <h3>Competitors already solve this</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Technician Reporting</th>
+          <th>Job Splits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="comp-name">ServiceTitan</td>
+          <td>Dedicated scorecard per BU with tabs (Overview, Productivity, Sales, Memberships). Per-tech revenue, jobs, satisfaction, conversion, close rate. Individual tech drill-down. Mobile.</td>
+          <td class="has">Split % defaults based on assignment order. Manual override. Split-adjusted KPIs across reports.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">Jobber</td>
+          <td>Team Productivity report&mdash;completion rates and revenue per team member. No per-tech scorecard.</td>
+          <td class="no">No split functionality.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">Service Fusion</td>
+          <td>Revenue by technician, jobs completed. Limited. Export to Excel for analysis.</td>
+          <td class="no">No split functionality.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">FieldPulse</td>
+          <td>Per-tech productivity, completion rates, labor costs, utilization. Drag-and-drop dashboards. Real-time mobile.</td>
+          <td>Basic assignment-level attribution.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>ServiceTitan is the bar. They have splits, scorecards, and mobile. Jobber and Service Fusion don't&mdash;which means this is table stakes for enterprise and a differentiator in mid-market.</p>
+  </section>
+
+  <!-- SCORECARD METRICS -->
+  <section id="metrics">
+    <span class="section-label">Technician Scorecard</span>
+    <h2>Seven metrics that matter</h2>
+    <p>The scorecard surfaces seven metrics per technician&mdash;the core data points Pros need to evaluate, compare, and coach their teams.</p>
+
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Definition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="metric-name">Revenue</td>
+          <td class="metric-def">Total revenue attributed to the technician across completed jobs, adjusted for multi-tech splits</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Job Count</td>
+          <td class="metric-def">Number of completed jobs the technician was dispatched to, adjusted for multi-tech splits</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Avg Ticket</td>
+          <td class="metric-def">Revenue &divide; Job Count&mdash;the average dollar value per job for that technician</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Sold Hours</td>
+          <td class="metric-def">Total hours sold on jobs the technician completed (labor line items on invoices)</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Sold Hour Efficiency</td>
+          <td class="metric-def">Sold Hours &divide; Clocked Hours&mdash;measures how effectively a tech converts time on-site into billable work</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Conversion Rate</td>
+          <td class="metric-def">Estimates approved &divide; Total estimates presented by the technician&mdash;measures closing ability</td>
+        </tr>
+        <tr>
+          <td class="metric-name">Customer Rating</td>
+          <td class="metric-def">Average customer satisfaction rating for jobs completed by the technician</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- OPPORTUNITY & IMPACT -->
+  <section id="impact">
+    <span class="section-label">Opportunity &amp; Impact</span>
+    <h2>What solving this unlocks</h2>
+
+    <div class="value-cols">
+      <div class="value-col customer">
+        <h3><span class="icon">&#9733;</span> Customer Value</h3>
+        <ul class="bullet-list">
+          <li><strong>Accurate, trustworthy per-tech performance data</strong>&mdash;no more reconciliation spreadsheets</li>
+          <li><strong>A single view to coach their team</strong>&mdash;revenue, conversion, efficiency, and ratings in one place</li>
+          <li><strong>Fair compensation structures</strong>&mdash;bonus and commission calculations they can trust</li>
+          <li><strong>Time back</strong>&mdash;hours per month recovered from manual data work</li>
+        </ul>
+      </div>
+      <div class="value-col business">
+        <h3><span class="icon">&#9670;</span> Business Value</h3>
+        <ul class="bullet-list">
+          <li><strong>Supports Mechanical Package launch (May '26)</strong>&mdash;directly justifies the price increase for our largest segment</li>
+          <li><strong>Reduces churn risk</strong>&mdash;inaccurate reporting is a known pain point for scaling teams</li>
+          <li><strong>Closes the ServiceTitan gap</strong>&mdash;removes a key competitive objection in deals</li>
+          <li><strong>Reduces support volume</strong>&mdash;"my numbers don't match" tickets decrease</li>
+          <li><strong>Foundation for future features</strong>&mdash;AI insights, advanced compensation, coaching tools</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Success Metrics</h3>
+    <table class="success-table">
+      <thead>
+        <tr>
+          <th>Outcome</th>
+          <th>Current State</th>
+          <th>Target</th>
+          <th>Measurement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dashboard engagement</strong></td>
+          <td>Baseline TBD</td>
+          <td>Weekly active usage among Mechanical Pros</td>
+          <td>% of Mechanical orgs visiting Technician Scorecard weekly</td>
+        </tr>
+        <tr>
+          <td><strong>"Numbers don't match" tickets</strong></td>
+          <td>Recurring theme (volume TBD)</td>
+          <td>Measurable decrease</td>
+          <td>Support ticket volume tagged to reporting accuracy</td>
+        </tr>
+        <tr>
+          <td><strong>Split adoption</strong></td>
+          <td>0% (doesn't exist)</td>
+          <td>TBD post-launch</td>
+          <td>Amplitude: orgs with 2+ techs using job splits</td>
+        </tr>
+        <tr>
+          <td><strong>Dashboard-driven actions</strong></td>
+          <td>N/A</td>
+          <td>TBD</td>
+          <td>Clicks from scorecard to reports, invoices, team views</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section id="next">
+    <span class="section-label">Next Steps</span>
+    <h2>What we still need to figure out</h2>
+
+    <h3>Working Hypotheses</h3>
+    <p>These frame our approach and need to be validated through Pro interviews:</p>
+    <div class="workaround-grid">
+      <div class="workaround-card" style="border-left: 3px solid var(--hcp-cyber);">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--hcp-cyber); margin-bottom: 8px;">Hypothesis 1</div>
+        <div class="wk-title">Current metrics are sufficient if splitting is fixed</div>
+        <div class="wk-desc">The existing reports and metrics we offer today would meet the most immediate Pro needs for tracking tech efficiency and performance IF we address the technician split use case so the data isn't double-counted. Additional Reporting features (scorecards, sharing with techs) can come later and don't need to block the split work.</div>
+      </div>
+      <div class="workaround-card" style="border-left: 3px solid var(--hcp-cyber);">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--hcp-cyber); margin-bottom: 8px;">Hypothesis 2</div>
+        <div class="wk-title">Default to 100% for first assigned tech, with manual override</div>
+        <div class="wk-desc">We can introduce split support on Jobs by defaulting to 100% allocation to the first assigned technician. However, we likely can't ship this without giving Pros a way to manually adjust splits. If we add manual splits, we need to determine how this relates to the recent Commission split functionality.</div>
+      </div>
+    </div>
+
+    <h3>Further Research Needed</h3>
+    <ul class="research-list">
+      <li><strong>Pro interviews in progress</strong>&mdash;interview guide is ready. Key questions: Are existing metrics sufficient if splitting is fixed? How do Pros want to split credit? Should commission splits and job metric splits be the same or separate?</li>
+      <li><strong>Define "conversion"</strong>&mdash;confirm whether "estimates approved / total presented" is the right definition vs. alternatives (jobs sold / dispatches, upsell rate)</li>
+      <li><strong>Quantify support ticket volume</strong>&mdash;get a count of "my numbers don't match" tickets to establish a baseline for the success metric</li>
+      <li><strong>Determine split default behavior</strong>&mdash;100% to first assigned tech, with manual override? Auto-split by role?</li>
+    </ul>
+
+    <h3>Dependencies</h3>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <span class="dep-impact yes">Blocking</span>
+        <div class="dep-name">Jobs squad&mdash;split implementation</div>
+        <div class="dep-desc">Job metric splitting must be implemented at the Jobs level before Reporting can surface accurate per-tech data.</div>
+      </div>
+      <div class="dep-card">
+        <span class="dep-impact tbd">TBD</span>
+        <div class="dep-name">Commission splits (Payroll)</div>
+        <div class="dep-desc">Recently shipped commission split feature. Need to determine if job metric splits should leverage or coexist.</div>
+      </div>
+      <div class="dep-card">
+        <span class="dep-impact no">Not for launch</span>
+        <div class="dep-name">Mobile</div>
+        <div class="dep-desc">Spec is web-first. Mobile scorecard is a future phase.</div>
+      </div>
+      <div class="dep-card">
+        <span class="dep-impact tbd">TBD</span>
+        <div class="dep-name">Roles / Permissions</div>
+        <div class="dep-desc">If Pros want auto-splits by role (lead tech vs. helper), may require new technician role types.</div>
+      </div>
+      <div class="dep-card">
+        <span class="dep-impact yes">Required</span>
+        <div class="dep-name">Data tracking for measurement</div>
+        <div class="dep-desc">Need Amplitude events for scorecard engagement, split usage, and dashboard-to-action clicks.</div>
+      </div>
+      <div class="dep-card">
+        <span class="dep-impact low">Low</span>
+        <div class="dep-name">QuickBooks / integrations</div>
+        <div class="dep-desc">No direct QB impact. Split implementation should not affect existing QB sync.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTING MATERIALS -->
+  <section>
+    <span class="section-label">Supporting Materials</span>
+    <h2>Resources &amp; references</h2>
+    <div class="links-grid">
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/3837265377" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Mechanicals Dashboard Spec</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/3851485221" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Insights Brief: Tech Efficiency</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/3657498965" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Existing Tech Efficiency 1-Pager (Sienna)</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/~345488537/pages/3838215431" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Metrics Availability Analysis</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/3842900521" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Tech Efficiency Interview Guide</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/1158808735" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Tech Leaderboard V1 Spec</span>
+      </a>
+      <a class="link-card" href="https://help.servicetitan.com/how-to/modular-dashboard-scorecards" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">ServiceTitan Scorecards</span>
+      </a>
+      <a class="link-card" href="https://help.servicetitan.com/how-to/technician-splits" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">ServiceTitan Splits</span>
+      </a>
+      <a class="link-card" href="https://housecall.atlassian.net/wiki/spaces/REP/pages/909804003" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Onboarding Team Feedback</span>
+      </a>
+      <a class="link-card" href="https://insights.reforge.com/w/clswmd4zg001uwsifdf78rtkf/chat/agent/cmkbsvby400003b73yq2zetta?" target="_blank">
+        <div class="link-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 8h4v2h-4v-2zm0 4h4v2h-4v-2zm-2-4h1v2H8v-2zm0 4h1v2H8v-2z"/></svg></div>
+        <span class="link-text">Reforge Report</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Housecall Pro &middot; Product &middot; Reporting Squad &middot; February 2026
+</footer>
+
+</body>
+</html>
